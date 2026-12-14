@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PA Command Center — Personal Assistant Workspace</title>
+  <style>
+    :root {
+      --bg-app: #f3f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-sidebar: #0f172a;
+      --bg-sidebar-hover: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-light: #f8fafc;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 7px;
+    }
+
+    body.dark-mode {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-sidebar: #090d16;
+      --bg-sidebar-hover: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.15);
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --purple-soft: rgba(124, 58, 237, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 260px;
+      background-color: var(--bg-sidebar);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 22px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 11.5px;
+      color: #94a3b8;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      padding: 14px 12px;
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748b;
+      padding: 10px 12px 4px;
+      font-weight: 700;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: all 0.15s;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-sidebar-hover);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Main Content */
+    .main-wrapper {
+      flex: 1;
+      margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .page-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .page-title p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 8px 12px 8px 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      width: 220px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-surface);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Container & Views */
+    .content {
+      padding: 24px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .kpi-info span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .kpi-info h3 {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+
+    .kpi-info small {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* Dashboard Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-high { background: var(--danger-soft); color: var(--danger); }
+    .badge-med { background: var(--warning-soft); color: var(--warning); }
+    .badge-low { background: var(--primary-soft); color: var(--primary); }
+    .badge-done { background: var(--success-soft); color: var(--success); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* List Items */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-row {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s;
+    }
+
+    .item-row:hover {
+      border-color: var(--primary);
+    }
+
+    .item-row.completed {
+      opacity: 0.65;
+    }
+
+    .item-row.completed .item-title {
+      text-decoration: line-through;
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      word-wrap: break-word;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Forms & Filters */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    select, input[type="text"], input[type="date"], input[type="time"], textarea {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Event Prep Accordion / Cards */
+    .event-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .check-pill input {
+      margin-top: 2px;
+      accent-color: var(--primary);
+    }
+
+    .check-pill.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Quick Capture Box */
+    .quick-capture {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .quick-capture input {
+      flex: 1;
+    }
+
+    /* Recap Box */
+    .recap-output {
+      width: 100%;
+      min-height: 290px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      resize: vertical;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      z-index: 300;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box input {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">PA</div>
+      <div class="brand-text">
+        <h1>PA Command Center</h1>
+        <span>Executive Workspace</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <div class="nav-label">Ruang Kerja Utama</div>
+      <button class="nav-item active" data-view="dashboard">
+        <span class="nav-item-left">📊 Dashboard Hari Ini</span>
+      </button>
+      <button class="nav-item" data-view="tasks">
+        <span class="nav-item-left">✅ Instruksi & Task Bos</span>
+        <span class="nav-badge" id="badge-tasks">0</span>
+      </button>
+      <button class="nav-item" data-view="events">
+        <span class="nav-item-left">📅 Persiapan Acara & Rapat</span>
+        <span class="nav-badge" id="badge-events">0</span>
+      </button>
+      <button class="nav-item" data-view="followups">
+        <span class="nav-item-left">🔁 Follow-Up Tim & PIC</span>
+        <span class="nav-badge" id="badge-followups">0</span>
+      </button>
+
+      <div class="nav-label">Dokumentasi & Laporan</div>
+      <button class="nav-item" data-view="notes">
+        <span class="nav-item-left">📝 Notulensi & Action Items</span>
+      </button>
+      <button class="nav-item" data-view="recap">
+        <span class="nav-item-left">📑 Generator Rekap Mingguan</span>
+      </button>
+      <button class="nav-item" data-view="contacts">
+        <span class="nav-item-left">📇 Direktori PIC & Vendor</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span>Penyimpanan Lokal</span>
+        <span style="color:#10b981; font-weight:600;">● Aktif</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;" onclick="exportBackup()">⬇ Backup</button>
+        <label class="btn btn-outline btn-sm" style="flex:1; justify-content:center; cursor:pointer;">
+          ⬆ Restore
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        <div class="page-title">
+          <h2 id="header-title">Dashboard Hari Ini</h2>
+          <p id="header-date">Memuat tanggal...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="global-search" placeholder="Cari tugas, PIC, acara..." oninput="renderAll()" />
+        </div>
+        <button class="btn btn-outline" onclick="toggleDarkMode()" title="Ganti Tema">🌓 Tema</button>
+        <button class="btn btn-primary" onclick="openQuickModal()">+ Tambah Cepat</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- VIEW 1: DASHBOARD -->
+      <section id="view-dashboard" class="view-section active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>Tugas Prioritas Tinggi</span>
+              <h3 id="kpi-urgent">0</h3>
+              <small>Butuh eksekusi segera</small>
+            </div>
+            <div class="kpi-icon" style="background:var(--danger-soft); color:var(--danger);">🔥</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>Agenda & Acara Aktif</span>
+              <h3 id="kpi-events">0</h3>
+              <small>Dalam tahap persiapan</small>
+            </div>
+            <div class="kpi-icon" style="background:var(--primary-soft); color:var(--primary);">📅</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>Follow-Up Menunggu</span>
+              <h3 id="kpi-followups">0</h3>
+              <small>Menunggu respon tim/PIC</small>
+            </div>
+            <div class="kpi-icon" style="background:var(--warning-soft); color:var(--warning);">⏳</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-info">
+              <span>Selesai Minggu Ini</span>
+              <h3 id="kpi-done">0</h3>
+              <small>Total tugas & follow-up tuntas</small>
+            </div>
+            <div class="kpi-icon" style="background:var(--success-soft); color:var(--success);">🏆</div>
+          </div>
+        </div>
+
+        <!-- Quick Capture -->
+        <div class="card">
+          <div class="card-header">
+            <h3>⚡ Tangkap Instruksi Cepat (Quick Inbox)</h3>
+            <span class="badge badge-neutral">Langsung masuk ke Task Tracker</span>
+          </div>
+          <div class="quick-capture">
+            <input type="text" id="quick-task-input" placeholder="Ketik arahan mendadak dari Bos lalu tekan Enter..." onkeydown="if(event.key==='Enter') addQuickTask()" />
+            <select id="quick-task-priority">
+              <option value="Tinggi">🔥 Tinggi</option>
+              <option value="Sedang" selected>⚡ Sedang</option>
+              <option value="Rendah">📌 Rendah</option>
+            </select>
+            <button class="btn btn-primary" onclick="addQuickTask()">Simpan</button>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h3>🔥 Fokus Tugas & Instruksi Aktif</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchView('tasks')">Lihat Semua</button>
+              </div>
+              <div class="item-list" id="dash-tasks-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>🔁 Follow-Up Perlu Ditagih</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchView('followups')">Kelola</button>
+              </div>
+              <div class="item-list" id="dash-followups-list"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h3>📅 Agenda & Kesiapan Acara Terdekat</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchView('events')">Detail</button>
+              </div>
+              <div id="dash-events-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>🗒️ Scratchpad / Catatan Kilat PA</h3>
+                <button class="btn btn-outline btn-sm" onclick="saveScratchpad()">Simpan Catatan</button>
+              </div>
+              <textarea id="pa-scratchpad" rows="6" style="width:100%;" placeholder="Catatan sementara: nomor resi, kode akses zoom, pengingat pribadi sebelum briefing Bos..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: TASKS -->
+      <section id="view-tasks" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>✅ Daftar Tugas & Instruksi Bos</h3>
+            <button class="btn btn-primary" onclick="openTaskModal()">+ Tambah Instruksi</button>
+          </div>
+          <div class="filter-bar">
+            <select id="filter-task-status" onchange="renderTasks()">
+              <option value="all">Semua Status</option>
+              <option value="Belum Mulai">Belum Mulai</option>
+              <option value="Proses">Sedang Proses</option>
+              <option value="Butuh Review Bos">Butuh Review Bos</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <select id="filter-task-priority" onchange="renderTasks()">
+              <option value="all">Semua Prioritas</option>
+              <option value="Tinggi">Prioritas Tinggi</option>
+              <option value="Sedang">Prioritas Sedang</option>
+              <option value="Rendah">Prioritas Rendah</option>
+            </select>
+          </div>
+          <div class="item-list" id="tasks-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: EVENTS & MEETING PREP -->
+      <section id="view-events" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>📅 Persiapan Acara & Rapat Bos</h3>
+            <button class="btn btn-primary" onclick="openEventModal()">+ Buat Agenda & Checklist</button>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+            Setiap agenda otomatis dilengkapi 14 item checklist persiapan standar PA (H-7 hingga Pasca-Acara) yang bisa dicentang langsung.
+          </p>
+          <div id="events-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: FOLLOW-UPS -->
+      <section id="view-followups" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>🔁 Tracker Follow-Up Tim & Pihak Terkait</h3>
+            <button class="btn btn-primary" onclick="openFollowupModal()">+ Tambah Follow-Up</button>
+          </div>
+          <div class="filter-bar">
+            <select id="filter-fu-status" onchange="renderFollowups()">
+              <option value="all">Semua Status</option>
+              <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+              <option value="Sedang Dikerjakan PIC">Sedang Dikerjakan PIC</option>
+              <option value="Butuh Keputusan Bos">Butuh Keputusan Bos</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+          <div class="item-list" id="followups-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: MEETING NOTES -->
+      <section id="view-notes" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>📝 Notulensi Rapat & Ekstrak Action Items</h3>
+            <button class="btn btn-primary" onclick="openNoteModal()">+ Catat Notulensi Baru</button>
+          </div>
+          <div class="item-list" id="notes-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: WEEKLY RECAP -->
+      <section id="view-recap" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>📑 Generator Rekap Mingguan untuk Bos</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="generateRecap()">🔄 Perbarui Rekap</button>
+              <button class="btn btn-primary" onclick="copyRecap()">📋 Salin Teks Rekap</button>
+            </div>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+            Ringkasan otomatis dari seluruh tugas selesai, agenda acara, dan status follow-up tim. Siap dikirim melalui pesan singkat atau email laporan mingguan.
+          </p>
+          <textarea id="recap-text" class="recap-output"></textarea>
+        </div>
+      </section>
+
+      <!-- VIEW 7: CONTACTS / PIC DIRECTORY -->
+      <section id="view-contacts" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <h3>📇 Direktori PIC, Tim & Vendor Penting</h3>
+            <button class="btn btn-primary" onclick="openContactModal()">+ Tambah Kontak PIC</button>
+          </div>
+          <div class="item-list" id="contacts-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- UNIVERSAL MODAL -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Form</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Tersimpan</div>
+
+  <script>
+    const STORAGE_KEY = "pa_command_center_v1";
+
+    const DEFAULT_CHECKLIST = [
+      "H-7: Konfirmasi jadwal, lokasi/tautan, dan peran Bos",
+      "H-5: Susun rundown/agenda dan minta review Bos",
+      "H-4: Konfirmasi kehadiran peserta, narasumber, dan PIC",
+      "H-3: Petakan kebutuhan materi, dokumen, dan perlengkapan",
+      "H-2: Finalisasi slide presentasi atau poin sambutan Bos",
+      "H-1: Cek kesiapan ruangan, audio/proyektor, dan konsumsi",
+      "H-1: Uji coba tautan meeting & koneksi cadangan",
+      "H-1: Siapkan ringkasan brief 1 halaman untuk Bos",
+      "Hari-H: Standby lebih awal dan cek ulang kesiapan akhir",
+      "Hari-H: Koordinasi dengan PIC sesi dan pantau waktu",
+      "Hari-H: Catat keputusan penting & action items rapat",
+      "H+1: Kirim notulensi & daftar tindak lanjut ke pihak terkait",
+      "H+1: Masukkan tugas lanjutan ke tracker follow-up",
+      "H+1: Arsipkan materi final, daftar hadir, dan dokumentasi"
+    ];
+
+    const INITIAL_DATA = {
+      tasks: [
+        {
+          id: "t1",
+          title: "Finalisasi draf sambutan & materi presentasi Bos untuk Rapat Koordinasi",
+          source: "Arahan Langsung",
+          priority: "Tinggi",
+          dueDate: new Date().toISOString().split("T")[0],
+          status: "Butuh Review Bos",
+          notes: "Pastikan durasi paparan maksimal 10 menit."
+        },
+        {
+          id: "t2",
+          title: "Konfirmasi jadwal kunjungan kerja & pemesanan tiket transportasi",
+          source: "WhatsApp Bos",
+          priority: "Sedang",
+          dueDate: new Date(Date.now() + 86400000 * 2).toISOString().split("T")[0],
+          status: "Proses",
+          notes: "Pilih jadwal keberangkatan pagi."
+        }
+      ],
+      events: [
+        {
+          id: "e1",
+          title: "Workshop & Rapat Evaluasi Program Kerja",
+          date: new Date(Date.now() + 86400000 * 3).toISOString().split("T")[0],
+          time: "09:00 - 12:00 WIB",
+          location: "Ruang Rapat Utama / Hybrid Zoom",
+          bossRole: "Membuka Acara & Memberi Arahan Utama",
+          pic: "Koordinator Acara & Tim Sekretariat",
+          checklist: DEFAULT_CHECKLIST.map((label, idx) => ({
+            label,
+            done: idx < 4
+          }))
+        }
+      ],
+      followups: [
+        {
+          id: "f1",
+          topic: "Laporan realisasi anggaran & rekap peserta kegiatan bulan ini",
+          pic: "Divisi Keuangan & Admin",
+          lastTouch: new Date().toISOString().split("T")[0],
+          deadline: new Date(Date.now() + 86400000).toISOString().split("T")[0],
+          status: "Menunggu Konfirmasi",
+          notes: "Sudah diingatkan via chat pagi ini."
+        }
+      ],
+      notes: [
+        {
+          id: "n1",
+          title: "Briefing Pagi Mingguan",
+          date: new Date().toISOString().split("T")[0],
+          decisions: "Semua laporan bulanan dikumpulkan maksimal hari Kamis pukul 15.00.",
+          actions: "1. Follow-up PIC tiap divisi (PA) | 2. Jadwalkan review final Jumat pagi"
+        }
+      ],
+      contacts: [
+        {
+          id: "c1",
+          name: "Koordinator Sekretariat",
+          role: "Administrasi & Surat Menyurat",
+          phone: "0812-0000-1111",
+          notes: "PIC utama untuk penomoran surat & undangan resmi."
+        }
+      ],
+      scratchpad: "• Pastikan dokumen tanda tangan Bos sudah disiapkan di map meja sebelum pukul 10.00.
+• Cek ulang link Zoom cadangan sebelum rapat siang."
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(INITIAL_DATA);
+        return { ...structuredClone(INITIAL_DATA), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(INITIAL_DATA);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    // Navigation
+    const VIEW_TITLES = {
+      dashboard: "Dashboard Hari Ini",
+      tasks: "Instruksi & Task Bos",
+      events: "Persiapan Acara & Rapat",
+      followups: "Follow-Up Tim & PIC",
+      notes: "Notulensi & Action Items",
+      recap: "Generator Rekap Mingguan",
+      contacts: "Direktori PIC & Vendor"
+    };
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchView(btn.dataset.view);
+        if (window.innerWidth <= 920) toggleSidebar(false);
+      });
+    });
+
+    function switchView(viewId) {
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+      document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === "view-" + viewId));
+      document.getElementById("header-title").textContent = VIEW_TITLES[viewId] || "Workspace";
+      if (viewId === "recap") generateRecap();
+    }
+
+    function toggleSidebar(force) {
+      const sb = document.getElementById("sidebar");
+      if (typeof force === "boolean") sb.classList.toggle("open", force);
+      else sb.classList.toggle("open");
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      localStorage.setItem("pa_dark_mode", document.body.classList.contains("dark-mode") ? "1" : "0");
+    }
+
+    if (localStorage.getItem("pa_dark_mode") === "1") {
+      document.body.classList.add("dark-mode");
+    }
+
+    function setHeaderDate() {
+      const now = new Date();
+      const formatted = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      document.getElementById("header-date").textContent = formatted;
+    }
+
+    function getQuery() {
+      return (document.getElementById("global-search").value || "").toLowerCase().trim();
+    }
+
+    function priorityBadge(p) {
+      if (p === "Tinggi") return `<span class="badge badge-high">🔥 Tinggi</span>`;
+      if (p === "Sedang") return `<span class="badge badge-med">⚡ Sedang</span>`;
+      return `<span class="badge badge-low">📌 Rendah</span>`;
+    }
+
+    function statusBadge(s) {
+      if (s === "Selesai") return `<span class="badge badge-done">✓ Selesai</span>`;
+      if (s === "Butuh Review Bos" || s === "Butuh Keputusan Bos") return `<span class="badge badge-purple">👑 ${s}</span>`;
+      return `<span class="badge badge-neutral">${s}</span>`;
+    }
+
+    // Quick Add Task
+    function addQuickTask() {
+      const input = document.getElementById("quick-task-input");
+      const priority = document.getElementById("quick-task-priority").value;
+      const title = input.value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: "t" + Date.now(),
+        title,
+        source: "Quick Inbox",
+        priority,
+        dueDate: new Date().toISOString().split("T")[0],
+        status: "Belum Mulai",
+        notes: ""
+      });
+      input.value = "";
+      saveState();
+      showToast("Instruksi berhasil ditambahkan!");
+    }
+
+    // Render Functions
+    function renderAll() {
+      const q = getQuery();
+
+      // KPIs & Badges
+      const openTasks = state.tasks.filter(t => t.status !== "Selesai");
+      const urgentTasks = openTasks.filter(t => t.priority === "Tinggi");
+      const openFollowups = state.followups.filter(f => f.status !== "Selesai");
+      const doneTotal = state.tasks.filter(t => t.status === "Selesai").length + state.followups.filter(f => f.status === "Selesai").length;
+
+      document.getElementById("kpi-urgent").textContent = urgentTasks.length;
+      document.getElementById("kpi-events").textContent = state.events.length;
+      document.getElementById("kpi-followups").textContent = openFollowups.length;
+      document.getElementById("kpi-done").textContent = doneTotal;
+
+      document.getElementById("badge-tasks").textContent = openTasks.length;
+      document.getElementById("badge-events").textContent = state.events.length;
+      document.getElementById("badge-followups").textContent = openFollowups.length;
+
+      // Dashboard Lists
+      const dashTasks = openTasks.filter(t => !q || t.title.toLowerCase().includes(q)).slice(0, 5);
+      document.getElementById("dash-tasks-list").innerHTML = dashTasks.length
+        ? dashTasks.map(t => taskItemHTML(t, true)).join("")
+        : `<div class="empty-state">Tidak ada tugas aktif yang tertunda.</div>`;
+
+      const dashFu = openFollowups.filter(f => !q || f.topic.toLowerCase().includes(q) || f.pic.toLowerCase().includes(q)).slice(0, 4);
+      document.getElementById("dash-followups-list").innerHTML = dashFu.length
+        ? dashFu.map(f => followupItemHTML(f, true)).join("")
+        : `<div class="empty-state">Semua follow-up tim sudah beres.</div>`;
+
+      const dashEv = state.events.filter(e => !q || e.title.toLowerCase().includes(q)).slice(0, 2);
+      document.getElementById("dash-events-list").innerHTML = dashEv.length
+        ? dashEv.map(e => eventSummaryHTML(e)).join("")
+        : `<div class="empty-state">Belum ada jadwal acara dalam waktu dekat.</div>`;
+
+      document.getElementById("pa-scratchpad").value = state.scratchpad || "";
+
+      renderTasks();
+      renderEvents();
+      renderFollowups();
+      renderNotes();
+      renderContacts();
+    }
+
+    function taskItemHTML(t, compact = false) {
+      return `
+        <div class="item-row ${t.status === 'Selesai' ? 'completed' : ''}">
+          <div class="item-main">
+            <div class="item-title">${escapeHTML(t.title)}</div>
+            <div class="item-meta">
+              ${priorityBadge(t.priority)}
+              ${statusBadge(t.status)}
+              <span>📅 ${t.dueDate || '-'}</span>
+              <span>📌 ${escapeHTML(t.source || 'Umum')}</span>
+            </div>
+            ${!compact && t.notes ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Catatan: ${escapeHTML(t.notes)}</div>` : ''}
+          </div>
+          <div class="item-actions">
+            ${t.status !== 'Selesai'
+              ? `<button class="btn btn-success btn-sm" onclick="toggleTaskDone('${t.id}')" title="Tandai Selesai">✓</button>`
+              : `<button class="btn btn-outline btn-sm" onclick="toggleTaskDone('${t.id}')" title="Buka Kembali">↺</button>`}
+            ${!compact ? `<button class="btn btn-outline btn-sm" onclick="openTaskModal('${t.id}')">Edit</button>` : ''}
+            ${!compact ? `<button class="btn btn-danger btn-sm" onclick="deleteItem('tasks', '${t.id}')">Hapus</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTasks() {
+      const q = getQuery();
+      const st = document.getElementById("filter-task-status").value;
+      const pr = document.getElementById("filter-task-priority").value;
+
+      const list = state.tasks.filter(t => {
+        if (st !== "all" && t.status !== st) return false;
+        if (pr !== "all" && t.priority !== pr) return false;
+        if (q && !t.title.toLowerCase().includes(q) && !(t.notes || "").toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("tasks-list").innerHTML = list.length
+        ? list.map(t => taskItemHTML(t, false)).join("")
+        : `<div class="empty-state">Tidak ditemukan tugas yang sesuai filter.</div>`;
+    }
+
+    function toggleTaskDone(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.status = t.status === "Selesai" ? "Proses" : "Selesai";
+      saveState();
+      showToast(t.status === "Selesai" ? "Tugas ditandai selesai!" : "Status tugas dibuka kembali.");
+    }
+
+    function eventSummaryHTML(e) {
+      const total = e.checklist.length;
+      const done = e.checklist.filter(c => c.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      return `
+        <div class="event-card" style="margin-bottom:10px;">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong style="font-size:14px;">${escapeHTML(e.title)}</strong>
+            <span class="badge badge-low">${pct}% Siap</span>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
+            📅 ${e.date} • ⏰ ${escapeHTML(e.time)} • 📍 ${escapeHTML(e.location)}
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">Peran Bos: <strong>${escapeHTML(e.bossRole)}</strong></div>
+        </div>
+      `;
+    }
+
+    function renderEvents() {
+      const q = getQuery();
+      const list = state.events.filter(e => !q || e.title.toLowerCase().includes(q) || (e.location || "").toLowerCase().includes(q));
+      document.getElementById("events-list").innerHTML = list.length
+        ? list.map(e => {
+            const total = e.checklist.length;
+            const done = e.checklist.filter(c => c.done).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            return `
+              <div class="event-card">
+                <div class="event-top">
+                  <div>
+                    <h4 style="font-size:16px; margin-bottom:4px;">${escapeHTML(e.title)}</h4>
+                    <div class="item-meta">
+                      <span>📅 ${e.date}</span>
+                      <span>⏰ ${escapeHTML(e.time)}</span>
+                      <span>📍 ${escapeHTML(e.location)}</span>
+                      <span>👤 PIC: ${escapeHTML(e.pic)}</span>
+                    </div>
+                    <div style="font-size:12.5px; margin-top:6px;">
+                      <span class="badge badge-purple">👑 Peran Bos: ${escapeHTML(e.bossRole)}</span>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <span class="badge badge-done">${done}/${total} (${pct}%)</span>
+                    <button class="btn btn-outline btn-sm" onclick="openEventModal('${e.id}')">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteItem('events', '${e.id}')">Hapus</button>
+                  </div>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" style="width:${pct}%"></div>
+                </div>
+                <div class="checklist-grid">
+                  ${e.checklist.map((c, idx) => `
+                    <label class="check-pill ${c.done ? 'checked' : ''}">
+                      <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleEventCheck('${e.id}', ${idx})" />
+                      <span>${escapeHTML(c.label)}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty-state">Belum ada agenda acara/rapat. Klik "+ Buat Agenda & Checklist" untuk memulai.</div>`;
+    }
+
+    function toggleEventCheck(eventId, idx) {
+      const ev = state.events.find(x => x.id === eventId);
+      if (!ev) return;
+      ev.checklist[idx].done = !ev.checklist[idx].done;
+      saveState();
+    }
+
+    function followupItemHTML(f, compact = false) {
+      return `
+        <div class="item-row ${f.status === 'Selesai' ? 'completed' : ''}">
+          <div class="item-main">
+            <div class="item-title">${escapeHTML(f.topic)}</div>
+            <div class="item-meta">
+              <span class="badge badge-low">👤 PIC: ${escapeHTML(f.pic)}</span>
+              ${statusBadge(f.status)}
+              <span>⏰ Batas: ${f.deadline || '-'}</span>
+              <span>📞 Terakhir ditagih: ${f.lastTouch || '-'}</span>
+            </div>
+            ${!compact && f.notes ? `<div style="font-size:12.5px; color:var(--text-muted); margin-top:6px;">Catatan: ${escapeHTML(f.notes)}</div>` : ''}
+          </div>
+          <div class="item-actions">
+            ${f.status !== 'Selesai' ? `<button class="btn btn-outline btn-sm" onclick="pingFollowup('${f.id}')" title="Catat Ditagih Hari Ini">🔔 Tagih</button>` : ''}
+            ${f.status !== 'Selesai' ? `<button class="btn btn-success btn-sm" onclick="completeFollowup('${f.id}')">✓</button>` : ''}
+            ${!compact ? `<button class="btn btn-outline btn-sm" onclick="openFollowupModal('${f.id}')">Edit</button>` : ''}
+            ${!compact ? `<button class="btn btn-danger btn-sm" onclick="deleteItem('followups', '${f.id}')">Hapus</button>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFollowups() {
+      const q = getQuery();
+      const st = document.getElementById("filter-fu-status").value;
+      const list = state.followups.filter(f => {
+        if (st !== "all" && f.status !== st) return false;
+        if (q && !f.topic.toLowerCase().includes(q) && !f.pic.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("followups-list").innerHTML = list.length
+        ? list.map(f => followupItemHTML(f, false)).join("")
+        : `<div class="empty-state">Tidak ada item follow-up yang sesuai.</div>`;
+    }
+
+    function pingFollowup(id) {
+      const f = state.followups.find(x => x.id === id);
+      if (!f) return;
+      f.lastTouch = new Date().toISOString().split("T")[0];
+      saveState();
+      showToast("Tanggal follow-up terakhir diperbarui ke hari ini.");
+    }
+
+    function completeFollowup(id) {
+      const f = state.followups.find(x => x.id === id);
+      if (!f) return;
+      f.status = "Selesai";
+      saveState();
+      showToast("Follow-up ditandai selesai!");
+    }
+
+    function renderNotes() {
+      const q = getQuery();
+      const list = state.notes.filter(n => !q || n.title.toLowerCase().includes(q) || n.decisions.toLowerCase().includes(q) || n.actions.toLowerCase().includes(q));
+      document.getElementById("notes-list").innerHTML = list.length
+        ? list.map(n => `
+            <div class="event-card">
+              <div class="event-top">
+                <div>
+                  <h4 style="font-size:15.5px;">${escapeHTML(n.title)}</h4>
+                  <span style="font-size:12px; color:var(--text-muted);">📅 ${n.date}</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-outline btn-sm" onclick="copyNote('${n.id}')">📋 Salin</button>
+                  <button class="btn btn-outline btn-sm" onclick="openNoteModal('${n.id}')">Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteItem('notes', '${n.id}')">Hapus</button>
+                </div>
+              </div>
+              <div style="font-size:13px; margin-bottom:8px;">
+                <strong>Keputusan Utama:</strong><br/>
+                <span style="color:var(--text-muted); white-space:pre-line;">${escapeHTML(n.decisions)}</span>
+              </div>
+              <div style="font-size:13px; background:var(--bg-subtle); padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border);">
+                <strong>Action Items & PIC:</strong><br/>
+                <span style="white-space:pre-line;">${escapeHTML(n.actions)}</span>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty-state">Belum ada catatan rapat tersimpan.</div>`;
+    }
+
+    function copyNote(id) {
+      const n = state.notes.find(x => x.id === id);
+      if (!n) return;
+      const text = `NOTULENSI: ${n.title} (${n.date})
+
+KEPUTUSAN UTAMA:
+${n.decisions}
+
+ACTION ITEMS:
+${n.actions}`;
+      navigator.clipboard.writeText(text);
+      showToast("Notulensi disalin ke clipboard!");
+    }
+
+    function renderContacts() {
+      const q = getQuery();
+      const list = state.contacts.filter(c => !q || c.name.toLowerCase().includes(q) || c.role.toLowerCase().includes(q));
+      document.getElementById("contacts-list").innerHTML = list.length
+        ? list.map(c => `
+            <div class="item-row">
+              <div class="item-main">
+                <div class="item-title">${escapeHTML(c.name)} <span class="badge badge-neutral" style="margin-left:6px;">${escapeHTML(c.role)}</span></div>
+                <div class="item-meta">
+                  <span>📞 ${escapeHTML(c.phone || '-')}</span>
+                  <span>📝 ${escapeHTML(c.notes || '-')}</span>
+                </div>
+              </div>
+              <div class="item-actions">
+                <button class="btn btn-outline btn-sm" onclick="openContactModal('${c.id}')">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteItem('contacts', '${c.id}')">Hapus</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty-state">Belum ada kontak PIC tersimpan.</div>`;
+    }
+
+    function saveScratchpad() {
+      state.scratchpad = document.getElementById("pa-scratchpad").value;
+      saveState();
+      showToast("Catatan kilat PA disimpan!");
+    }
+
+    // Weekly Recap Generator
+    function generateRecap() {
+      const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      const doneTasks = state.tasks.filter(t => t.status === "Selesai");
+      const activeTasks = state.tasks.filter(t => t.status !== "Selesai");
+      const needBoss = [
+        ...state.tasks.filter(t => t.status === "Butuh Review Bos").map(t => `- [Task] ${t.title}`),
+        ...state.followups.filter(f => f.status === "Butuh Keputusan Bos").map(f => `- [Follow-Up] ${f.topic} (PIC: ${f.pic})`)
+      ];
+      const activeFu = state.followups.filter(f => f.status !== "Selesai");
+
+      const lines = [
+        `LAPORAN RINGKAS & STATUS PEKERJAAN (PA UPDATE)`,
+        `Tanggal Rekap: ${today}`,
+        `==================================================`,
+        ``,
+        `1. PEKERJAAN & INSTRUKSI SELESAI (${doneTasks.length})`,
+        doneTasks.length ? doneTasks.map(t => `- ${t.title}`).join("
+") : "- Belum ada tugas yang ditandai selesai.",
+        ``,
+        `2. AGENDA ACARA & KESIAPAN PERSIAPAN (${state.events.length})`,
+        state.events.length
+          ? state.events.map(e => {
+              const done = e.checklist.filter(c => c.done).length;
+              const pct = Math.round((done / e.checklist.length) * 100);
+              return `- ${e.title} (${e.date}, ${e.time}) — Kesiapan: ${pct}% | Peran Bos: ${e.bossRole}`;
+            }).join("
+")
+          : "- Tidak ada agenda acara terjadwal.",
+        ``,
+        `3. SEDANG BERJALAN & FOLLOW-UP TIM (${activeTasks.length + activeFu.length})`,
+        ...activeTasks.map(t => `- [Task - ${t.status}] ${t.title} (Target: ${t.dueDate || '-'})`),
+        ...activeFu.map(f => `- [Follow-Up - ${f.pic}] ${f.topic} (Status: ${f.status}, Batas: ${f.deadline || '-'})`),
+        (activeTasks.length + activeFu.length === 0) ? "- Semua pekerjaan dan follow-up tuntas." : "",
+        ``,
+        `4. BUTUH REVIEW / ARAHAN BOS (${needBoss.length})`,
+        needBoss.length ? needBoss.join("
+") : "- Tidak ada item yang menunggu keputusan mendesak."
+      ];
+
+      document.getElementById("recap-text").value = lines.filter((v, i, a) => !(v === "" && a[i - 1] === "")).join("
+");
+    }
+
+    function copyRecap() {
+      const txt = document.getElementById("recap-text").value;
+      navigator.clipboard.writeText(txt);
+      showToast("Rekap mingguan berhasil disalin!");
+    }
+
+    // Delete Helper
+    function deleteItem(collection, id) {
+      state[collection] = state[collection].filter(x => x.id !== id);
+      saveState();
+      showToast("Item dihapus.");
+    }
+
+    // Modals
+    function openModal(title, bodyHTML) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHTML;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function openQuickModal() {
+      openModal("Tambah Cepat ke Workspace", `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openTaskModal()">✅ Instruksi / Task Bos</button>
+          <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openEventModal()">📅 Persiapan Acara / Rapat</button>
+          <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openFollowupModal()">🔁 Follow-Up Tim / PIC</button>
+          <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openNoteModal()">📝 Notulensi Rapat</button>
+        </div>
+      `);
+    }
+
+    function openTaskModal(id = null) {
+      const item = id ? state.tasks.find(x => x.id === id) : null;
+      openModal(item ? "Edit Instruksi / Task" : "Tambah Instruksi Bos", `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Judul Tugas / Instruksi</label>
+          <input type="text" id="m-t-title" value="${item ? escapeHTML(item.title) : ''}" placeholder="Contoh: Siapkan bahan paparan rapat pimpinan" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Prioritas</label>
+            <select id="m-t-priority">
+              <option ${item?.priority === 'Tinggi' ? 'selected' : ''}>Tinggi</option>
+              <option ${!item || item?.priority === 'Sedang' ? 'selected' : ''}>Sedang</option>
+              <option ${item?.priority === 'Rendah' ? 'selected' : ''}>Rendah</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="m-t-status">
+              <option ${item?.status === 'Belum Mulai' ? 'selected' : ''}>Belum Mulai</option>
+              <option ${item?.status === 'Proses' ? 'selected' : ''}>Proses</option>
+              <option ${item?.status === 'Butuh Review Bos' ? 'selected' : ''}>Butuh Review Bos</option>
+              <option ${item?.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tenggat Waktu</label>
+            <input type="date" id="m-t-date" value="${item?.dueDate || new Date().toISOString().split('T')[0]}" />
+          </div>
+          <div class="form-group">
+            <label>Sumber Instruksi</label>
+            <input type="text" id="m-t-source" value="${item ? escapeHTML(item.source) : 'Arahan Langsung'}" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Catatan Tambahan</label>
+          <textarea id="m-t-notes" rows="3">${item ? escapeHTML(item.notes) : ''}</textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveTask('${id || ''}')">Simpan</button>
+        </div>
+      `);
+    }
+
+    function saveTask(id) {
+      const title = document.getElementById("m-t-title").value.trim();
+      if (!title) return;
+      const payload = {
+        id: id || "t" + Date.now(),
+        title,
+        priority: document.getElementById("m-t-priority").value,
+        status: document.getElementById("m-t-status").value,
+        dueDate: document.getElementById("m-t-date").value,
+        source: document.getElementById("m-t-source").value.trim(),
+        notes: document.getElementById("m-t-notes").value.trim()
+      };
+      if (id) {
+        const idx = state.tasks.findIndex(x => x.id === id);
+        state.tasks[idx] = payload;
+      } else {
+        state.tasks.unshift(payload);
+      }
+      closeModal();
+      saveState();
+      showToast("Data tugas tersimpan!");
+    }
+
+    function openEventModal(id = null) {
+      const item = id ? state.events.find(x => x.id === id) : null;
+      openModal(item ? "Edit Agenda Acara / Rapat" : "Buat Agenda & Checklist Persiapan", `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Nama Acara / Rapat</label>
+          <input type="text" id="m-e-title" value="${item ? escapeHTML(item.title) : ''}" placeholder="Contoh: Rapat Koordinasi Bulanan" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="m-e-date" value="${item?.date || new Date().toISOString().split('T')[0]}" />
+          </div>
+          <div class="form-group">
+            <label>Waktu</label>
+            <input type="text" id="m-e-time" value="${item ? escapeHTML(item.time) : '09:00 - 11:00 WIB'}" />
+          </div>
+          <div class="form-group">
+            <label>Lokasi / Tautan</label>
+            <input type="text" id="m-e-loc" value="${item ? escapeHTML(item.location) : ''}" placeholder="Ruang Rapat / Zoom" />
+          </div>
+          <div class="form-group">
+            <label>PIC / Tim Pendamping</label>
+            <input type="text" id="m-e-pic" value="${item ? escapeHTML(item.pic) : ''}" placeholder="Nama PIC / Panitia" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Peran Bos di Acara Ini</label>
+          <input type="text" id="m-e-role" value="${item ? escapeHTML(item.bossRole) : 'Memimpin Rapat / Sambutan'}" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveEvent('${id || ''}')">Simpan Agenda</button>
+        </div>
+      `);
+    }
+
+    function saveEvent(id) {
+      const title = document.getElementById("m-e-title").value.trim();
+      if (!title) return;
+      const existing = id ? state.events.find(x => x.id === id) : null;
+      const payload = {
+        id: id || "e" + Date.now(),
+        title,
+        date: document.getElementById("m-e-date").value,
+        time: document.getElementById("m-e-time").value.trim(),
+        location: document.getElementById("m-e-loc").value.trim(),
+        pic: document.getElementById("m-e-pic").value.trim(),
+        bossRole: document.getElementById("m-e-role").value.trim(),
+        checklist: existing ? existing.checklist : DEFAULT_CHECKLIST.map(label => ({ label, done: false }))
+      };
+      if (id) {
+        const idx = state.events.findIndex(x => x.id === id);
+        state.events[idx] = payload;
+      } else {
+        state.events.unshift(payload);
+      }
+      closeModal();
+      saveState();
+      showToast("Agenda & checklist persiapan tersimpan!");
+    }
+
+    function openFollowupModal(id = null) {
+      const item = id ? state.followups.find(x => x.id === id) : null;
+      openModal(item ? "Edit Follow-Up" : "Tambah Item Follow-Up Tim", `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Topik / Pekerjaan yang Difollow-Up</label>
+          <input type="text" id="m-f-topic" value="${item ? escapeHTML(item.topic) : ''}" placeholder="Contoh: Konfirmasi daftar peserta & rundown final" />
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>PIC / Pihak Dituju</label>
+            <input type="text" id="m-f-pic" value="${item ? escapeHTML(item.pic) : ''}" placeholder="Nama orang / divisi" />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="m-f-status">
+              <option ${item?.status === 'Menunggu Konfirmasi' ? 'selected' : ''}>Menunggu Konfirmasi</option>
+              <option ${item?.status === 'Sedang Dikerjakan PIC' ? 'selected' : ''}>Sedang Dikerjakan PIC</option>
+              <option ${item?.status === 'Butuh Keputusan Bos' ? 'selected' : ''}>Butuh Keputusan Bos</option>
+              <option ${item?.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Batas Waktu</label>
+            <input type="date" id="m-f-deadline" value="${item?.deadline || new Date().toISOString().split('T')[0]}" />
+          </div>
+          <div class="form-group">
+            <label>Terakhir Dihubungi</label>
+            <input type="date" id="m-f-touch" value="${item?.lastTouch || new Date().toISOString().split('T')[0]}" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Catatan Progres</label>
+          <textarea id="m-f-notes" rows="2">${item ? escapeHTML(item.notes) : ''}</textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveFollowup('${id || ''}')">Simpan</button>
+        </div>
+      `);
+    }
+
+    function saveFollowup(id) {
+      const topic = document.getElementById("m-f-topic").value.trim();
+      if (!topic) return;
+      const payload = {
+        id: id || "f" + Date.now(),
+        topic,
+        pic: document.getElementById("m-f-pic").value.trim() || "Tim Terkait",
+        status: document.getElementById("m-f-status").value,
+        deadline: document.getElementById("m-f-deadline").value,
+        lastTouch: document.getElementById("m-f-touch").value,
+        notes: document.getElementById("m-f-notes").value.trim()
+      };
+      if (id) {
+        const idx = state.followups.findIndex(x => x.id === id);
+        state.followups[idx] = payload;
+      } else {
+        state.followups.unshift(payload);
+      }
+      closeModal();
+      saveState();
+      showToast("Follow-up tersimpan!");
+    }
+
+    function openNoteModal(id = null) {
+      const item = id ? state.notes.find(x => x.id === id) : null;
+      openModal(item ? "Edit Notulensi Rapat" : "Catat Notulensi Rapat", `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Judul Rapat</label>
+            <input type="text" id="m-n-title" value="${item ? escapeHTML(item.title) : ''}" placeholder="Contoh: Rapat Persiapan Acara" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="m-n-date" value="${item?.date || new Date().toISOString().split('T')[0]}" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Keputusan Utama Rapat</label>
+          <textarea id="m-n-decisions" rows="3" placeholder="Tuliskan poin keputusan final...">${item ? escapeHTML(item.decisions) : ''}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Daftar Action Items (Tugas - PIC - Deadline)</label>
+          <textarea id="m-n-actions" rows="3" placeholder="1. Kirim undangan - Admin - Besok">${item ? escapeHTML(item.actions) : ''}</textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveNote('${id || ''}')">Simpan Notulensi</button>
+        </div>
+      `);
+    }
+
+    function saveNote(id) {
+      const title = document.getElementById("m-n-title").value.trim();
+      if (!title) return;
+      const payload = {
+        id: id || "n" + Date.now(),
+        title,
+        date: document.getElementById("m-n-date").value,
+        decisions: document.getElementById("m-n-decisions").value.trim(),
+        actions: document.getElementById("m-n-actions").value.trim()
+      };
+      if (id) {
+        const idx = state.notes.findIndex(x => x.id === id);
+        state.notes[idx] = payload;
+      } else {
+        state.notes.unshift(payload);
+      }
+      closeModal();
+      saveState();
+      showToast("Notulensi tersimpan!");
+    }
+
+    function openContactModal(id = null) {
+      const item = id ? state.contacts.find(x => x.id === id) : null;
+      openModal(item ? "Edit Kontak PIC" : "Tambah Kontak PIC / Vendor", `
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nama PIC / Vendor</label>
+            <input type="text" id="m-c-name" value="${item ? escapeHTML(item.name) : ''}" />
+          </div>
+          <div class="form-group">
+            <label>Jabatan / Divisi</label>
+            <input type="text" id="m-c-role" value="${item ? escapeHTML(item.role) : ''}" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Nomor Telepon / WhatsApp</label>
+          <input type="text" id="m-c-phone" value="${item ? escapeHTML(item.phone) : ''}" />
+        </div>
+        <div class="form-group">
+          <label>Catatan</label>
+          <input type="text" id="m-c-notes" value="${item ? escapeHTML(item.notes) : ''}" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveContact('${id || ''}')">Simpan Kontak</button>
+        </div>
+      `);
+    }
+
+    function saveContact(id) {
+      const name = document.getElementById("m-c-name").value.trim();
+      if (!name) return;
+      const payload = {
+        id: id || "c" + Date.now(),
+        name,
+        role: document.getElementById("m-c-role").value.trim(),
+        phone: document.getElementById("m-c-phone").value.trim(),
+        notes: document.getElementById("m-c-notes").value.trim()
+      };
+      if (id) {
+        const idx = state.contacts.findIndex(x => x.id === id);
+        state.contacts[idx] = payload;
+      } else {
+        state.contacts.unshift(payload);
+      }
+      closeModal();
+      saveState();
+      showToast("Kontak PIC tersimpan!");
+    }
+
+    // Backup & Restore JSON
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `backup-pa-workspace-${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File backup JSON diunduh!");
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          state = { ...structuredClone(INITIAL_DATA), ...parsed };
+          saveState();
+          showToast("Data berhasil dipulihkan!");
+        } catch (err) {
+          showToast("Format file backup tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Init
+    setHeaderDate();
+    renderAll();
+  </script>
+</body>
+</html>
