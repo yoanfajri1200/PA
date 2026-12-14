@@ -3,61 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PA Command Center — Personal Assistant Workspace</title>
+  <title>PA Command Center Pro — Executive Personal Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-app: #f3f5f9;
+      --bg-app: #f1f5f9;
       --bg-surface: #ffffff;
       --bg-subtle: #f8fafc;
-      --bg-sidebar: #0f172a;
-      --bg-sidebar-hover: #1e293b;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
       --text-main: #0f172a;
       --text-muted: #64748b;
       --text-light: #f8fafc;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --success: #10b981;
-      --success-soft: #ecfdf5;
-      --warning: #f59e0b;
-      --warning-soft: #fffbeb;
-      --danger: #ef4444;
-      --danger-soft: #fef2f2;
-      --purple: #7c3aed;
-      --purple-soft: #f5f3ff;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --accent-soft: #e0f2fe;
+      --emerald: #10b981;
+      --emerald-soft: #d1fae5;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --rose: #f43f5e;
+      --rose-soft: #ffe4e6;
+      --violet: #8b5cf6;
+      --violet-soft: #ede9fe;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-xl: 18px;
       --radius-lg: 14px;
       --radius-md: 10px;
-      --radius-sm: 7px;
+      --radius-sm: 8px;
     }
 
     body.dark-mode {
-      --bg-app: #0b1120;
+      --bg-app: #090d16;
       --bg-surface: #111827;
       --bg-subtle: #1e293b;
-      --bg-sidebar: #090d16;
-      --bg-sidebar-hover: #1e293b;
+      --bg-glass: rgba(17, 24, 39, 0.85);
+      --sidebar-bg: linear-gradient(180deg, #060911 0%, #13112c 100%);
+      --sidebar-hover: rgba(255, 255, 255, 0.07);
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --border: #1e293b;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.15);
-      --success-soft: rgba(16, 185, 129, 0.15);
-      --warning-soft: rgba(245, 158, 11, 0.15);
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --purple-soft: rgba(124, 58, 237, 0.15);
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.4);
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
@@ -65,13 +80,13 @@
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
-      transition: background-color 0.2s, color 0.2s;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     /* Sidebar */
     .sidebar {
-      width: 260px;
-      background-color: var(--bg-sidebar);
+      width: 270px;
+      background: var(--sidebar-bg);
       color: var(--text-light);
       display: flex;
       flex-direction: column;
@@ -79,8 +94,9 @@
       top: 0;
       bottom: 0;
       left: 0;
-      z-index: 100;
-      transition: transform 0.25s ease;
+      z-index: 120;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.15);
     }
 
     .brand {
@@ -88,34 +104,39 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 16px;
       color: #fff;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
       flex-shrink: 0;
     }
 
     .brand-text h1 {
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      background: linear-gradient(90deg, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .brand-text span {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #94a3b8;
       display: block;
       margin-top: 2px;
+      font-weight: 500;
     }
 
     .nav-menu {
@@ -128,11 +149,11 @@
     }
 
     .nav-label {
-      font-size: 10.5px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       color: #64748b;
-      padding: 10px 12px 4px;
+      padding: 12px 12px 5px;
       font-weight: 700;
     }
 
@@ -140,10 +161,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
       color: #cbd5e1;
-      text-decoration: none;
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
@@ -151,18 +171,20 @@
       background: transparent;
       width: 100%;
       text-align: left;
-      transition: all 0.15s;
+      transition: all 0.18s ease;
     }
 
     .nav-item:hover {
-      background-color: var(--bg-sidebar-hover);
+      background-color: var(--sidebar-hover);
       color: #fff;
+      transform: translateX(2px);
     }
 
     .nav-item.active {
-      background-color: var(--primary);
+      background: linear-gradient(90deg, #4f46e5 0%, #6366f1 100%);
       color: #fff;
       font-weight: 600;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
     }
 
     .nav-item-left {
@@ -172,12 +194,12 @@
     }
 
     .nav-badge {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       font-size: 11px;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 99px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .sidebar-footer {
@@ -187,29 +209,32 @@
       color: #94a3b8;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      background: rgba(0, 0, 0, 0.15);
     }
 
     /* Main Content */
     .main-wrapper {
       flex: 1;
-      margin-left: 260px;
+      margin-left: 270px;
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
 
     .topbar {
-      background-color: var(--bg-surface);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 14px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
     }
 
     .topbar-left {
@@ -223,15 +248,16 @@
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 7px 10px;
+      padding: 7px 11px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       font-size: 16px;
     }
 
     .page-title h2 {
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
     }
 
     .page-title p {
@@ -252,23 +278,26 @@
     }
 
     .search-box input {
-      padding: 8px 12px 8px 32px;
-      border-radius: var(--radius-sm);
+      padding: 8.5px 14px 8.5px 34px;
+      border-radius: 99px;
       border: 1px solid var(--border);
-      background: var(--bg-subtle);
+      background: var(--bg-surface);
       color: var(--text-main);
       font-size: 13px;
-      width: 220px;
+      width: 230px;
       outline: none;
+      transition: all 0.2s;
     }
 
     .search-box input:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+      width: 260px;
     }
 
     .search-box span {
       position: absolute;
-      left: 10px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
@@ -277,7 +306,7 @@
 
     /* Buttons */
     .btn {
-      padding: 8px 14px;
+      padding: 8.5px 15px;
       border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 600;
@@ -286,17 +315,41 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
       white-space: nowrap;
     }
 
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
-      background-color: var(--primary);
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
       color: #fff;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
     }
 
     .btn-primary:hover {
-      background-color: var(--primary-hover);
+      background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-word {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+      color: #fff;
+    }
+
+    .btn-word:hover {
+      background: #1e40af;
+    }
+
+    .btn-gdoc {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+      color: #fff;
+    }
+
+    .btn-gdoc:hover {
+      background: #0369a1;
     }
 
     .btn-outline {
@@ -307,33 +360,37 @@
 
     .btn-outline:hover {
       background-color: var(--bg-subtle);
+      border-color: #cbd5e1;
     }
 
     .btn-success {
-      background-color: var(--success);
+      background-color: var(--emerald);
       color: #fff;
     }
 
+    .btn-success:hover {
+      filter: brightness(0.95);
+    }
+
     .btn-danger {
-      background-color: var(--danger-soft);
-      color: var(--danger);
-      border-color: transparent;
+      background-color: var(--rose-soft);
+      color: var(--rose);
     }
 
     .btn-danger:hover {
-      background-color: var(--danger);
+      background-color: var(--rose);
       color: #fff;
     }
 
     .btn-sm {
-      padding: 5px 10px;
+      padding: 5.5px 10.5px;
       font-size: 12px;
     }
 
     /* Container & Views */
     .content {
-      padding: 24px;
-      max-width: 1320px;
+      padding: 26px 28px;
+      max-width: 1380px;
       width: 100%;
       margin: 0 auto;
     }
@@ -344,18 +401,87 @@
 
     .view-section.active {
       display: block;
-      animation: fadeIn 0.2s ease;
+      animation: fadeUp 0.22s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(120deg, #1e1b4b 0%, #312e81 48%, #0369a1 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-text h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-text p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 620px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      z-index: 1;
+    }
+
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      text-align: left;
+    }
+
+    .hero-pill span {
+      display: block;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .hero-pill strong {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
     }
 
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -364,23 +490,46 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .kpi-card.rose::before { background: var(--rose); }
+    .kpi-card.indigo::before { background: var(--primary); }
+    .kpi-card.amber::before { background: var(--amber); }
+    .kpi-card.emerald::before { background: var(--emerald); }
 
     .kpi-info span {
       font-size: 12.5px;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .kpi-info h3 {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
-      margin: 6px 0 4px;
+      margin: 6px 0 3px;
+      letter-spacing: -0.5px;
     }
 
     .kpi-info small {
@@ -389,19 +538,19 @@
     }
 
     .kpi-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
     }
 
     /* Dashboard Grid */
     .dash-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.25fr 1fr;
       gap: 20px;
     }
 
@@ -409,7 +558,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 20px 22px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 20px;
     }
@@ -435,17 +584,17 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3.5px 10px;
       border-radius: 99px;
       font-size: 11.5px;
       font-weight: 600;
     }
 
-    .badge-high { background: var(--danger-soft); color: var(--danger); }
-    .badge-med { background: var(--warning-soft); color: var(--warning); }
-    .badge-low { background: var(--primary-soft); color: var(--primary); }
-    .badge-done { background: var(--success-soft); color: var(--success); }
-    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-high { background: var(--rose-soft); color: var(--rose); }
+    .badge-med { background: var(--amber-soft); color: var(--amber); }
+    .badge-low { background: var(--accent-soft); color: var(--accent); }
+    .badge-done { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-purple { background: var(--violet-soft); color: var(--violet); }
     .badge-neutral { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border); }
 
     /* List Items */
@@ -459,20 +608,22 @@
       border: 1px solid var(--border);
       background: var(--bg-subtle);
       border-radius: var(--radius-md);
-      padding: 13px 15px;
+      padding: 14px 16px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.15s;
+      transition: all 0.15s ease;
     }
 
     .item-row:hover {
       border-color: var(--primary);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-xs);
     }
 
     .item-row.completed {
-      opacity: 0.65;
+      opacity: 0.62;
     }
 
     .item-row.completed .item-title {
@@ -486,8 +637,8 @@
 
     .item-title {
       font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 5px;
+      font-weight: 700;
+      margin-bottom: 6px;
       word-wrap: break-word;
     }
 
@@ -504,6 +655,7 @@
       display: flex;
       gap: 6px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     /* Forms & Filters */
@@ -515,23 +667,25 @@
       align-items: center;
     }
 
-    select, input[type="text"], input[type="date"], input[type="time"], textarea {
-      padding: 8px 12px;
+    select, input[type="text"], input[type="date"], input[type="time"], input[type="url"], textarea {
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background: var(--bg-surface);
       color: var(--text-main);
       font-size: 13px;
       outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     select:focus, input:focus, textarea:focus {
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 14px;
     }
@@ -544,17 +698,22 @@
 
     .form-group label {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
-    /* Event Prep Accordion / Cards */
+    /* Event Prep Cards */
     .event-card {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--bg-surface);
-      padding: 16px;
+      padding: 18px;
       margin-bottom: 14px;
+      transition: border-color 0.15s;
+    }
+
+    .event-card:hover {
+      border-color: var(--primary);
     }
 
     .event-top {
@@ -568,7 +727,7 @@
 
     .progress-bar-wrap {
       width: 100%;
-      height: 8px;
+      height: 9px;
       background: var(--bg-subtle);
       border-radius: 99px;
       overflow: hidden;
@@ -578,13 +737,13 @@
 
     .progress-bar-fill {
       height: 100%;
-      background: var(--success);
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, #4f46e5 0%, #10b981 100%);
+      transition: width 0.3s ease;
     }
 
     .checklist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 8px;
       margin-top: 12px;
     }
@@ -592,13 +751,18 @@
     .check-pill {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 9px;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
       background: var(--bg-subtle);
       border: 1px solid var(--border);
       font-size: 12.5px;
       cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-pill:hover {
+      border-color: var(--primary);
     }
 
     .check-pill input {
@@ -606,29 +770,95 @@
       accent-color: var(--primary);
     }
 
+    .check-pill.checked {
+      background: var(--emerald-soft);
+      border-color: transparent;
+    }
+
     .check-pill.checked span {
       text-decoration: line-through;
       color: var(--text-muted);
+    }
+
+    /* Document Studio (Word & Google Docs Integration) */
+    .doc-studio-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .template-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 8px;
+    }
+
+    .template-card:hover, .template-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .template-card h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .template-card p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .doc-editor-paper {
+      width: 100%;
+      min-height: 360px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .integration-banner {
+      background: linear-gradient(90deg, var(--primary-soft), var(--accent-soft));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     /* Quick Capture Box */
     .quick-capture {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      flex-wrap: wrap;
     }
 
     .quick-capture input {
       flex: 1;
+      min-width: 220px;
     }
 
     /* Recap Box */
     .recap-output {
       width: 100%;
-      min-height: 290px;
+      min-height: 310px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.6;
       padding: 16px;
       background: var(--bg-subtle);
       border: 1px solid var(--border);
@@ -641,11 +871,12 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 200;
+      z-index: 250;
       padding: 16px;
     }
 
@@ -658,11 +889,12 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
+      animation: fadeUp 0.18s ease;
     }
 
     .modal-header {
@@ -670,7 +902,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -679,27 +911,28 @@
       justify-content: flex-end;
       gap: 10px;
       margin-top: 18px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 22px;
+      right: 22px;
       background: #0f172a;
       color: #fff;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       box-shadow: var(--shadow-md);
+      border-left: 4px solid var(--emerald);
       z-index: 300;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
       pointer-events: none;
-      transition: all 0.2s;
+      transition: all 0.22s ease;
     }
 
     .toast.show {
@@ -707,18 +940,18 @@
       transform: translateY(0);
     }
 
-    /* Empty State */
     .empty-state {
       text-align: center;
-      padding: 32px 16px;
+      padding: 34px 16px;
       color: var(--text-muted);
       font-size: 13.5px;
       border: 1px dashed var(--border);
       border-radius: var(--radius-md);
+      background: var(--bg-subtle);
     }
 
     /* Responsive */
-    @media (max-width: 920px) {
+    @media (max-width: 980px) {
       .sidebar {
         transform: translateX(-100%);
       }
@@ -731,11 +964,14 @@
       .menu-toggle {
         display: inline-flex;
       }
-      .dash-grid {
+      .dash-grid, .doc-studio-grid {
         grid-template-columns: 1fr;
       }
       .search-box input {
         width: 150px;
+      }
+      .search-box input:focus {
+        width: 180px;
       }
     }
   </style>
@@ -747,15 +983,15 @@
     <div class="brand">
       <div class="brand-logo">PA</div>
       <div class="brand-text">
-        <h1>PA Command Center</h1>
-        <span>Executive Workspace</span>
+        <h1>PA Command Pro</h1>
+        <span>Executive Assistant Suite</span>
       </div>
     </div>
 
     <nav class="nav-menu">
-      <div class="nav-label">Ruang Kerja Utama</div>
+      <div class="nav-label">Operasional Harian</div>
       <button class="nav-item active" data-view="dashboard">
-        <span class="nav-item-left">📊 Dashboard Hari Ini</span>
+        <span class="nav-item-left">📊 Dashboard Eksekutif</span>
       </button>
       <button class="nav-item" data-view="tasks">
         <span class="nav-item-left">✅ Instruksi & Task Bos</span>
@@ -770,13 +1006,18 @@
         <span class="nav-badge" id="badge-followups">0</span>
       </button>
 
-      <div class="nav-label">Dokumentasi & Laporan</div>
+      <div class="nav-label">Dokumen & Integrasi</div>
+      <button class="nav-item" data-view="docstudio">
+        <span class="nav-item-left">📄 Studio Word & Google Docs</span>
+      </button>
       <button class="nav-item" data-view="notes">
         <span class="nav-item-left">📝 Notulensi & Action Items</span>
       </button>
       <button class="nav-item" data-view="recap">
         <span class="nav-item-left">📑 Generator Rekap Mingguan</span>
       </button>
+
+      <div class="nav-label">Referensi & Kontak</div>
       <button class="nav-item" data-view="contacts">
         <span class="nav-item-left">📇 Direktori PIC & Vendor</span>
       </button>
@@ -784,8 +1025,8 @@
 
     <div class="sidebar-footer">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span>Penyimpanan Lokal</span>
-        <span style="color:#10b981; font-weight:600;">● Aktif</span>
+        <span>Auto-Save Browser</span>
+        <span style="color:#34d399; font-weight:700;">● Sinkron</span>
       </div>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;" onclick="exportBackup()">⬇ Backup</button>
@@ -803,7 +1044,7 @@
       <div class="topbar-left">
         <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
         <div class="page-title">
-          <h2 id="header-title">Dashboard Hari Ini</h2>
+          <h2 id="header-title">Dashboard Eksekutif</h2>
           <p id="header-date">Memuat tanggal...</p>
         </div>
       </div>
@@ -811,7 +1052,7 @@
       <div class="topbar-actions">
         <div class="search-box">
           <span>🔍</span>
-          <input type="text" id="global-search" placeholder="Cari tugas, PIC, acara..." oninput="renderAll()" />
+          <input type="text" id="global-search" placeholder="Cari tugas, acara, PIC, dok..." oninput="renderAll()" />
         </div>
         <button class="btn btn-outline" onclick="toggleDarkMode()" title="Ganti Tema">🌓 Tema</button>
         <button class="btn btn-primary" onclick="openQuickModal()">+ Tambah Cepat</button>
@@ -822,55 +1063,72 @@
 
       <!-- VIEW 1: DASHBOARD -->
       <section id="view-dashboard" class="view-section active">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <h3>Selamat Bertugas, Executive PA!</h3>
+            <p>Pantau instruksi Bos, kesiapan acara, antrean follow-up tim, hingga ekspor dokumen Word & Google Docs dalam satu pusat kendali.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-pill">
+              <span>Agenda Terdekat</span>
+              <strong id="hero-next-event">-</strong>
+            </div>
+            <div class="hero-pill">
+              <span>Butuh Review Bos</span>
+              <strong id="hero-boss-review">0 Item</strong>
+            </div>
+          </div>
+        </div>
+
         <div class="kpi-grid">
-          <div class="kpi-card">
+          <div class="kpi-card rose">
             <div class="kpi-info">
-              <span>Tugas Prioritas Tinggi</span>
+              <span>Prioritas Tinggi</span>
               <h3 id="kpi-urgent">0</h3>
               <small>Butuh eksekusi segera</small>
             </div>
-            <div class="kpi-icon" style="background:var(--danger-soft); color:var(--danger);">🔥</div>
+            <div class="kpi-icon" style="background:var(--rose-soft); color:var(--rose);">🔥</div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card indigo">
             <div class="kpi-info">
-              <span>Agenda & Acara Aktif</span>
+              <span>Persiapan Acara & Rapat</span>
               <h3 id="kpi-events">0</h3>
-              <small>Dalam tahap persiapan</small>
+              <small>Agenda aktif terjadwal</small>
             </div>
             <div class="kpi-icon" style="background:var(--primary-soft); color:var(--primary);">📅</div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card amber">
             <div class="kpi-info">
-              <span>Follow-Up Menunggu</span>
+              <span>Follow-Up Berjalan</span>
               <h3 id="kpi-followups">0</h3>
               <small>Menunggu respon tim/PIC</small>
             </div>
-            <div class="kpi-icon" style="background:var(--warning-soft); color:var(--warning);">⏳</div>
+            <div class="kpi-icon" style="background:var(--amber-soft); color:var(--amber);">⏳</div>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-card emerald">
             <div class="kpi-info">
-              <span>Selesai Minggu Ini</span>
+              <span>Tuntas Minggu Ini</span>
               <h3 id="kpi-done">0</h3>
-              <small>Total tugas & follow-up tuntas</small>
+              <small>Tugas & follow-up selesai</small>
             </div>
-            <div class="kpi-icon" style="background:var(--success-soft); color:var(--success);">🏆</div>
+            <div class="kpi-icon" style="background:var(--emerald-soft); color:var(--emerald);">🏆</div>
           </div>
         </div>
 
         <!-- Quick Capture -->
         <div class="card">
           <div class="card-header">
-            <h3>⚡ Tangkap Instruksi Cepat (Quick Inbox)</h3>
-            <span class="badge badge-neutral">Langsung masuk ke Task Tracker</span>
+            <h3>⚡ Tangkap Instruksi Mendadak (Quick Inbox)</h3>
+            <span class="badge badge-low">Tekan Enter untuk simpan instan</span>
           </div>
           <div class="quick-capture">
-            <input type="text" id="quick-task-input" placeholder="Ketik arahan mendadak dari Bos lalu tekan Enter..." onkeydown="if(event.key==='Enter') addQuickTask()" />
+            <input type="text" id="quick-task-input" placeholder="Ketik arahan cepat dari Bos (misal: Siapkan draf surat undangan rapat besok)..." onkeydown="if(event.key==='Enter') addQuickTask()" />
             <select id="quick-task-priority">
               <option value="Tinggi">🔥 Tinggi</option>
               <option value="Sedang" selected>⚡ Sedang</option>
               <option value="Rendah">📌 Rendah</option>
             </select>
-            <button class="btn btn-primary" onclick="addQuickTask()">Simpan</button>
+            <button class="btn btn-primary" onclick="addQuickTask()">+ Simpan Tugas</button>
           </div>
         </div>
 
@@ -879,15 +1137,15 @@
             <div class="card">
               <div class="card-header">
                 <h3>🔥 Fokus Tugas & Instruksi Aktif</h3>
-                <button class="btn btn-outline btn-sm" onclick="switchView('tasks')">Lihat Semua</button>
+                <button class="btn btn-outline btn-sm" onclick="switchView('tasks')">Semua Tugas</button>
               </div>
               <div class="item-list" id="dash-tasks-list"></div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h3>🔁 Follow-Up Perlu Ditagih</h3>
-                <button class="btn btn-outline btn-sm" onclick="switchView('followups')">Kelola</button>
+                <h3>🔁 Follow-Up Tim Perlu Ditagih</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchView('followups')">Semua Follow-Up</button>
               </div>
               <div class="item-list" id="dash-followups-list"></div>
             </div>
@@ -896,8 +1154,8 @@
           <div>
             <div class="card">
               <div class="card-header">
-                <h3>📅 Agenda & Kesiapan Acara Terdekat</h3>
-                <button class="btn btn-outline btn-sm" onclick="switchView('events')">Detail</button>
+                <h3>📅 Kesiapan Acara & Rapat Terdekat</h3>
+                <button class="btn btn-outline btn-sm" onclick="switchView('events')">Buka Checklist</button>
               </div>
               <div id="dash-events-list"></div>
             </div>
@@ -905,9 +1163,12 @@
             <div class="card">
               <div class="card-header">
                 <h3>🗒️ Scratchpad / Catatan Kilat PA</h3>
-                <button class="btn btn-outline btn-sm" onclick="saveScratchpad()">Simpan Catatan</button>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-outline btn-sm" onclick="sendScratchpadToDoc()">📄 Kirim ke Studio Dokumen</button>
+                  <button class="btn btn-primary btn-sm" onclick="saveScratchpad()">Simpan</button>
+                </div>
               </div>
-              <textarea id="pa-scratchpad" rows="6" style="width:100%;" placeholder="Catatan sementara: nomor resi, kode akses zoom, pengingat pribadi sebelum briefing Bos..."></textarea>
+              <textarea id="pa-scratchpad" rows="6" style="width:100%;" placeholder="Catatan sementara: poin briefing pagi, kode akses meeting, pengingat dokumen tanda tangan Bos..."></textarea>
             </div>
           </div>
         </div>
@@ -918,7 +1179,10 @@
         <div class="card">
           <div class="card-header">
             <h3>✅ Daftar Tugas & Instruksi Bos</h3>
-            <button class="btn btn-primary" onclick="openTaskModal()">+ Tambah Instruksi</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-word btn-sm" onclick="exportTasksToWord()">📘 Unduh Daftar Tugas (.doc)</button>
+              <button class="btn btn-primary" onclick="openTaskModal()">+ Tambah Instruksi</button>
+            </div>
           </div>
           <div class="filter-bar">
             <select id="filter-task-status" onchange="renderTasks()">
@@ -947,7 +1211,7 @@
             <button class="btn btn-primary" onclick="openEventModal()">+ Buat Agenda & Checklist</button>
           </div>
           <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
-            Setiap agenda otomatis dilengkapi 14 item checklist persiapan standar PA (H-7 hingga Pasca-Acara) yang bisa dicentang langsung.
+            Dilengkapi 14 checklist standar PA (H-7 hingga Pasca-Acara), indikator progres otomatis, serta tombol ekspor <strong>Briefing Sheet Bos</strong> ke Word atau Google Docs.
           </p>
           <div id="events-list"></div>
         </div>
@@ -973,35 +1237,101 @@
         </div>
       </section>
 
-      <!-- VIEW 5: MEETING NOTES -->
+      <!-- VIEW 5: DOCUMENT STUDIO (WORD & GOOGLE DOCS INTEGRATION) -->
+      <section id="view-docstudio" class="view-section">
+        <div class="integration-banner">
+          <div>
+            <strong style="font-size:14.5px; display:block; margin-bottom:2px;">📄 Studio Dokumen Eksekutif — Integrasi Microsoft Word & Google Docs</strong>
+            <span style="font-size:12.5px; color:var(--text-muted);">Susun surat dinas, memo internal, briefing rapat, atau notulensi dari template siap pakai, lalu unduh sebagai file Word (<code>.doc</code>) atau buka & simpan tautan Google Docs.</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-gdoc btn-sm" onclick="openNewGoogleDoc()">🌐 Buat Google Doc Baru</button>
+            <button class="btn btn-word btn-sm" onclick="downloadCurrentDocWord()">📘 Unduh File Word (.doc)</button>
+          </div>
+        </div>
+
+        <div class="doc-studio-grid">
+          <!-- Template & Google Docs Links -->
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <h3>📑 Template Dokumen PA</h3>
+              </div>
+              <div id="doc-templates-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>🔗 Tautan Google Docs Tersimpan</h3>
+                <button class="btn btn-outline btn-sm" onclick="openGdocLinkModal()">+ Tautan</button>
+              </div>
+              <div class="item-list" id="gdoc-links-list"></div>
+            </div>
+          </div>
+
+          <!-- Document Editor -->
+          <div class="card">
+            <div class="card-header">
+              <h3>✍️ Editor Draf Dokumen</h3>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="copyDocEditor()">📋 Salin Teks</button>
+                <button class="btn btn-gdoc btn-sm" onclick="copyAndOpenGoogleDoc()">🌐 Salin & Buka Google Docs</button>
+                <button class="btn btn-word btn-sm" onclick="downloadCurrentDocWord()">📘 Ekspor Word (.doc)</button>
+              </div>
+            </div>
+
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label>Judul Dokumen / Nama File</label>
+                <input type="text" id="doc-title-input" value="Executive_Briefing_Rapat_Bos" placeholder="Judul dokumen..." />
+              </div>
+              <div class="form-group">
+                <label>Kop / Header Instansi atau Perusahaan</label>
+                <input type="text" id="doc-header-input" value="SEKRETARIAT EKSEKUTIF • MEMORANDUM INTERNAL" />
+              </div>
+            </div>
+
+            <textarea id="doc-body-editor" class="doc-editor-paper" placeholder="Pilih template di sebelah kiri atau mulai mengetik isi dokumen di sini..."></textarea>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; flex-wrap:wrap; gap:8px;">
+              <small style="color:var(--text-muted);">Tips: Klik <strong>Salin & Buka Google Docs</strong> untuk menyalin draf otomatis ke clipboard lalu tempel (Ctrl+V) di tab Google Docs baru.</small>
+              <button class="btn btn-primary btn-sm" onclick="saveCurrentDocDraft()">💾 Simpan Draf</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: MEETING NOTES -->
       <section id="view-notes" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3>📝 Notulensi Rapat & Ekstrak Action Items</h3>
+            <h3>📝 Notulensi Rapat & Action Items</h3>
             <button class="btn btn-primary" onclick="openNoteModal()">+ Catat Notulensi Baru</button>
           </div>
           <div class="item-list" id="notes-list"></div>
         </div>
       </section>
 
-      <!-- VIEW 6: WEEKLY RECAP -->
+      <!-- VIEW 7: WEEKLY RECAP -->
       <section id="view-recap" class="view-section">
         <div class="card">
           <div class="card-header">
             <h3>📑 Generator Rekap Mingguan untuk Bos</h3>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-outline" onclick="generateRecap()">🔄 Perbarui Rekap</button>
-              <button class="btn btn-primary" onclick="copyRecap()">📋 Salin Teks Rekap</button>
+              <button class="btn btn-outline btn-sm" onclick="generateRecap()">🔄 Perbarui Rekap</button>
+              <button class="btn btn-outline btn-sm" onclick="copyRecap()">📋 Salin Teks</button>
+              <button class="btn btn-gdoc btn-sm" onclick="sendRecapToGoogleDoc()">🌐 Buka di Google Docs</button>
+              <button class="btn btn-word btn-sm" onclick="exportRecapToWord()">📘 Unduh Word (.doc)</button>
             </div>
           </div>
           <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-            Ringkasan otomatis dari seluruh tugas selesai, agenda acara, dan status follow-up tim. Siap dikirim melalui pesan singkat atau email laporan mingguan.
+            Ringkasan otomatis seluruh tugas selesai, progres persiapan acara, follow-up tim, dan item yang menunggu keputusan Bos.
           </p>
           <textarea id="recap-text" class="recap-output"></textarea>
         </div>
       </section>
 
-      <!-- VIEW 7: CONTACTS / PIC DIRECTORY -->
+      <!-- VIEW 8: CONTACTS / PIC DIRECTORY -->
       <section id="view-contacts" class="view-section">
         <div class="card">
           <div class="card-header">
@@ -1030,7 +1360,7 @@
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
-    const STORAGE_KEY = "pa_command_center_v1";
+    const STORAGE_KEY = "pa_command_pro_v2";
 
     const DEFAULT_CHECKLIST = [
       "H-7: Konfirmasi jadwal, lokasi/tautan, dan peran Bos",
@@ -1049,11 +1379,114 @@
       "H+1: Arsipkan materi final, daftar hadir, dan dokumentasi"
     ];
 
+    const DOC_TEMPLATES = [
+      {
+        id: "tpl-brief",
+        title: "Executive Briefing Sheet (1 Halaman)",
+        desc: "Ringkasan jadwal, peserta & poin kunci untuk Bos sebelum rapat",
+        fileName: "Executive_Briefing_Sheet",
+        content: `EXECUTIVE BRIEFING SHEET UNTUK PIMPINAN
+============================================================
+Nama Agenda   : [Isi Nama Rapat / Acara]
+Hari, Tanggal : [Isi Hari & Tanggal]
+Waktu & Lokasi: [09.00 - 11.00 WIB | Ruang Rapat / Link Zoom]
+Peran Bos     : [Memimpin Rapat / Memberikan Sambutan Pembuka]
+
+1. TUJUAN UTAMA PERTEMUAN
+- [Tuliskan hasil/keputusan utama yang diharapkan dari rapat ini]
+
+2. PESERTA KUNCI & PIC TERKAIT
+- [Nama / Jabatan Peserta Utama]
+- [Nama PIC Pendamping]
+
+3. POIN PEMBAHASAN & ARAHAN YANG DISARANKAN
+- Poin 1: [Ringkasan isu atau topik pertama]
+- Poin 2: [Ringkasan isu atau topik kedua]
+- Poin 3: [Keputusan yang perlu disetujui pimpinan]
+
+4. CATATAN & KESIAPAN LOGISTIK
+- Materi paparan & rundown sudah disiapkan oleh tim sekretariat.`
+      },
+      {
+        id: "tpl-memo",
+        title: "Memo Internal / Arahan Pimpinan",
+        desc: "Format resmi penyampaian instruksi Bos ke kepala divisi/tim",
+        fileName: "Memo_Internal_Arahan_Pimpinan",
+        content: `MEMORANDUM INTERNAL
+============================================================
+Kepada  : Seluruh Kepala Divisi / PIC Terkait
+Dari    : Sekretaris Eksekutif / Personal Assistant (Atas Arahan Pimpinan)
+Tanggal : ${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+Perihal : Tindak Lanjut Arahan & Evaluasi Progres Kerja
+
+Dengan hormat,
+Menindaklanjuti arahan Pimpinan pada sesi koordinasi terakhir, bersama ini disampaikan beberapa poin penting untuk segera dilaksanakan:
+
+1. [Instruksi Pertama beserta PIC penanggung jawab]
+2. [Instruksi Kedua beserta target penyelesaian]
+3. [Instruksi Ketiga terkait pelaporan progres]
+
+Dimohon agar masing-masing PIC dapat mengirimkan pembaruan progres paling lambat pada [Hari, Tanggal, Pukul].
+
+Demikian disampaikan. Atas perhatian dan kerja samanya diucapkan terima kasih.`
+      },
+      {
+        id: "tpl-mom",
+        title: "Notulensi Rapat Resmi (Minutes of Meeting)",
+        desc: "Template lengkap dengan tabel keputusan dan daftar action items",
+        fileName: "Notulensi_Rapat_Resmi",
+        content: `NOTULENSI RAPAT (MINUTES OF MEETING)
+============================================================
+Judul Rapat   : [Isi Judul Rapat]
+Tanggal       : ${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
+Pimpinan Rapat: [Nama Bos / Pimpinan]
+Notulis       : Personal Assistant
+
+A. RINGKASAN PEMBAHASAN
+1. [Topik Pembahasan 1]
+2. [Topik Pembahasan 2]
+
+B. KEPUTUSAN FINAL
+- [Keputusan 1]
+- [Keputusan 2]
+
+C. DAFTAR TINDAK LANJUT (ACTION ITEMS)
+1. [Tugas 1] — PIC: [Nama] — Tenggat: [Tanggal]
+2. [Tugas 2] — PIC: [Nama] — Tenggat: [Tanggal]
+3. [Tugas 3] — PIC: [Nama] — Tenggat: [Tanggal]`
+      },
+      {
+        id: "tpl-surat",
+        title: "Surat Undangan / Konfirmasi Resmi",
+        desc: "Draf surat undangan rapat atau konfirmasi kehadiran eksternal",
+        fileName: "Surat_Undangan_Resmi",
+        content: `Nomor   : [001/SEK-PA/XII/2026]
+Lampiran: 1 (Satu) Berkas Rundown
+Perihal : Undangan Rapat Koordinasi
+
+Kepada Yth.
+[Nama Penerima / Jabatan]
+Di Tempat
+
+Dengan hormat,
+Sehubungan dengan persiapan pelaksanaan program kerja, kami bermaksud mengundang Bapak/Ibu untuk hadir dalam rapat koordinasi yang akan diselenggarakan pada:
+
+Hari, Tanggal : [Isi Hari, Tanggal]
+Waktu         : [09.00 WIB s.d. Selesai]
+Tempat        : [Lokasi / Tautan Virtual Meeting]
+Agenda        : [Isi Agenda Utama]
+
+Mengingat pentingnya agenda tersebut, kami sangat mengharapkan kehadiran Bapak/Ibu tepat pada waktunya. Konfirmasi kehadiran dapat disampaikan melalui Personal Assistant kami.
+
+Atas perhatian dan kehadirannya, kami ucapkan terima kasih.`
+      }
+    ];
+
     const INITIAL_DATA = {
       tasks: [
         {
           id: "t1",
-          title: "Finalisasi draf sambutan & materi presentasi Bos untuk Rapat Koordinasi",
+          title: "Finalisasi draf sambutan & Executive Briefing Sheet Bos untuk Rapat Koordinasi",
           source: "Arahan Langsung",
           priority: "Tinggi",
           dueDate: new Date().toISOString().split("T")[0],
@@ -1105,6 +1538,14 @@
           actions: "1. Follow-up PIC tiap divisi (PA) | 2. Jadwalkan review final Jumat pagi"
         }
       ],
+      gdocLinks: [
+        {
+          id: "g1",
+          title: "Master Rundown & Materi Sambutan Bos (Google Docs)",
+          url: "https://docs.google.com/document/u/0/",
+          category: "Materi Rapat"
+        }
+      ],
       contacts: [
         {
           id: "c1",
@@ -1114,11 +1555,16 @@
           notes: "PIC utama untuk penomoran surat & undangan resmi."
         }
       ],
-      scratchpad: "• Pastikan dokumen tanda tangan Bos sudah disiapkan di map meja sebelum pukul 10.00.
-• Cek ulang link Zoom cadangan sebelum rapat siang."
+      docDraft: {
+        title: "Executive_Briefing_Sheet",
+        header: "SEKRETARIAT EKSEKUTIF • MEMORANDUM INTERNAL",
+        body: DOC_TEMPLATES[0].content
+      },
+      scratchpad: "• Pastikan dokumen tanda tangan Bos sudah disiapkan di map meja sebelum pukul 10.00.\n• Cek ulang link Zoom cadangan sebelum rapat siang."
     };
 
     let state = loadState();
+    let activeTemplateId = DOC_TEMPLATES[0].id;
 
     function loadState() {
       try {
@@ -1139,15 +1585,16 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2400);
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     // Navigation
     const VIEW_TITLES = {
-      dashboard: "Dashboard Hari Ini",
+      dashboard: "Dashboard Eksekutif",
       tasks: "Instruksi & Task Bos",
       events: "Persiapan Acara & Rapat",
       followups: "Follow-Up Tim & PIC",
+      docstudio: "Studio Word & Google Docs",
       notes: "Notulensi & Action Items",
       recap: "Generator Rekap Mingguan",
       contacts: "Direktori PIC & Vendor"
@@ -1156,7 +1603,7 @@
     document.querySelectorAll(".nav-item").forEach(btn => {
       btn.addEventListener("click", () => {
         switchView(btn.dataset.view);
-        if (window.innerWidth <= 920) toggleSidebar(false);
+        if (window.innerWidth <= 980) toggleSidebar(false);
       });
     });
 
@@ -1184,13 +1631,12 @@
 
     function setHeaderDate() {
       const now = new Date();
-      const formatted = now.toLocaleDateString("id-ID", {
+      document.getElementById("header-date").textContent = now.toLocaleDateString("id-ID", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
       });
-      document.getElementById("header-date").textContent = formatted;
     }
 
     function getQuery() {
@@ -1226,23 +1672,26 @@
       });
       input.value = "";
       saveState();
-      showToast("Instruksi berhasil ditambahkan!");
+      showToast("Instruksi Bos ditambahkan!");
     }
 
-    // Render Functions
+    // Render All
     function renderAll() {
       const q = getQuery();
 
-      // KPIs & Badges
       const openTasks = state.tasks.filter(t => t.status !== "Selesai");
       const urgentTasks = openTasks.filter(t => t.priority === "Tinggi");
       const openFollowups = state.followups.filter(f => f.status !== "Selesai");
       const doneTotal = state.tasks.filter(t => t.status === "Selesai").length + state.followups.filter(f => f.status === "Selesai").length;
+      const bossReviewCount = state.tasks.filter(t => t.status === "Butuh Review Bos").length + state.followups.filter(f => f.status === "Butuh Keputusan Bos").length;
 
       document.getElementById("kpi-urgent").textContent = urgentTasks.length;
       document.getElementById("kpi-events").textContent = state.events.length;
       document.getElementById("kpi-followups").textContent = openFollowups.length;
       document.getElementById("kpi-done").textContent = doneTotal;
+
+      document.getElementById("hero-next-event").textContent = state.events.length ? state.events[0].title : "Belum ada jadwal";
+      document.getElementById("hero-boss-review").textContent = `${bossReviewCount} Item`;
 
       document.getElementById("badge-tasks").textContent = openTasks.length;
       document.getElementById("badge-events").textContent = state.events.length;
@@ -1269,6 +1718,7 @@
       renderTasks();
       renderEvents();
       renderFollowups();
+      renderDocStudio();
       renderNotes();
       renderContacts();
     }
@@ -1330,7 +1780,7 @@
         <div class="event-card" style="margin-bottom:10px;">
           <div style="display:flex; justify-content:space-between; gap:8px;">
             <strong style="font-size:14px;">${escapeHTML(e.title)}</strong>
-            <span class="badge badge-low">${pct}% Siap</span>
+            <span class="badge badge-done">${pct}% Siap</span>
           </div>
           <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">
             📅 ${e.date} • ⏰ ${escapeHTML(e.time)} • 📍 ${escapeHTML(e.location)}
@@ -1355,19 +1805,21 @@
               <div class="event-card">
                 <div class="event-top">
                   <div>
-                    <h4 style="font-size:16px; margin-bottom:4px;">${escapeHTML(e.title)}</h4>
+                    <h4 style="font-size:16px; margin-bottom:5px;">${escapeHTML(e.title)}</h4>
                     <div class="item-meta">
                       <span>📅 ${e.date}</span>
                       <span>⏰ ${escapeHTML(e.time)}</span>
                       <span>📍 ${escapeHTML(e.location)}</span>
                       <span>👤 PIC: ${escapeHTML(e.pic)}</span>
                     </div>
-                    <div style="font-size:12.5px; margin-top:6px;">
+                    <div style="font-size:12.5px; margin-top:7px;">
                       <span class="badge badge-purple">👑 Peran Bos: ${escapeHTML(e.bossRole)}</span>
                     </div>
                   </div>
-                  <div style="display:flex; gap:6px; align-items:center;">
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                     <span class="badge badge-done">${done}/${total} (${pct}%)</span>
+                    <button class="btn btn-word btn-sm" onclick="exportEventBriefWord('${e.id}')">📘 Brief Word</button>
+                    <button class="btn btn-gdoc btn-sm" onclick="sendEventBriefGoogleDoc('${e.id}')">🌐 Google Docs</button>
                     <button class="btn btn-outline btn-sm" onclick="openEventModal('${e.id}')">Edit</button>
                     <button class="btn btn-danger btn-sm" onclick="deleteItem('events', '${e.id}')">Hapus</button>
                   </div>
@@ -1448,6 +1900,183 @@
       showToast("Follow-up ditandai selesai!");
     }
 
+    // DOCUMENT STUDIO (WORD & GOOGLE DOCS INTEGRATION)
+    function renderDocStudio() {
+      document.getElementById("doc-templates-list").innerHTML = DOC_TEMPLATES.map(tpl => `
+        <div class="template-card ${activeTemplateId === tpl.id ? 'active' : ''}" onclick="applyDocTemplate('${tpl.id}')">
+          <h4>${escapeHTML(tpl.title)}</h4>
+          <p>${escapeHTML(tpl.desc)}</p>
+        </div>
+      `).join("");
+
+      const gList = state.gdocLinks || [];
+      document.getElementById("gdoc-links-list").innerHTML = gList.length
+        ? gList.map(g => `
+            <div class="item-row" style="padding:10px 12px;">
+              <div class="item-main">
+                <div class="item-title" style="font-size:13px;">${escapeHTML(g.title)}</div>
+                <span class="badge badge-low">${escapeHTML(g.category || 'Google Docs')}</span>
+              </div>
+              <div class="item-actions">
+                <a href="${escapeHTML(g.url)}" target="_blank" rel="noopener" class="btn btn-gdoc btn-sm" style="text-decoration:none;">Buka</a>
+                <button class="btn btn-danger btn-sm" onclick="deleteItem('gdocLinks', '${g.id}')">✕</button>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="empty-state" style="padding:16px;">Belum ada tautan Google Docs tersimpan.</div>`;
+
+      if (state.docDraft) {
+        document.getElementById("doc-title-input").value = state.docDraft.title || "";
+        document.getElementById("doc-header-input").value = state.docDraft.header || "";
+        document.getElementById("doc-body-editor").value = state.docDraft.body || "";
+      }
+    }
+
+    function applyDocTemplate(tplId) {
+      const tpl = DOC_TEMPLATES.find(x => x.id === tplId);
+      if (!tpl) return;
+      activeTemplateId = tplId;
+      state.docDraft = {
+        title: tpl.fileName,
+        header: "SEKRETARIAT EKSEKUTIF • MEMORANDUM INTERNAL",
+        body: tpl.content
+      };
+      saveState();
+      showToast(`Template "${tpl.title}" dimuat.`);
+    }
+
+    function saveCurrentDocDraft() {
+      state.docDraft = {
+        title: document.getElementById("doc-title-input").value.trim() || "Dokumen_PA",
+        header: document.getElementById("doc-header-input").value.trim(),
+        body: document.getElementById("doc-body-editor").value
+      };
+      saveState();
+      showToast("Draf dokumen tersimpan di browser!");
+    }
+
+    function copyDocEditor() {
+      const header = document.getElementById("doc-header-input").value.trim();
+      const body = document.getElementById("doc-body-editor").value;
+      const full = header ? `${header}\n\n${body}` : body;
+      navigator.clipboard.writeText(full);
+      showToast("Isi dokumen disalin ke clipboard!");
+    }
+
+    function openNewGoogleDoc() {
+      window.open("https://docs.new", "_blank", "noopener");
+      showToast("Membuka tab Google Docs baru...");
+    }
+
+    function copyAndOpenGoogleDoc() {
+      copyDocEditor();
+      window.open("https://docs.new", "_blank", "noopener");
+      showToast("Teks disalin! Silakan tempel (Ctrl+V) di Google Docs baru.");
+    }
+
+    function sendScratchpadToDoc() {
+      const text = document.getElementById("pa-scratchpad").value.trim();
+      if (!text) {
+        showToast("Catatan kilat masih kosong.");
+        return;
+      }
+      state.docDraft = {
+        title: `Catatan_Kilat_PA_${new Date().toISOString().split("T")[0]}`,
+        header: "CATATAN KERJA PERSONAL ASSISTANT",
+        body: text
+      };
+      saveState();
+      switchView("docstudio");
+      showToast("Catatan dipindahkan ke Studio Dokumen!");
+    }
+
+    // Export HTML-based .doc (Microsoft Word compatible)
+    function exportToWordFile(filename, headerTitle, bodyText) {
+      const formattedBody = escapeHTML(bodyText)
+        .replace(/\n/g, "<br/>");
+
+      const wordHTML = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${escapeHTML(filename)}</title>
+        <style>
+          body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 11.5pt; line-height: 1.5; color: #111827; margin: 2.5cm; }
+          .kop { border-bottom: 2px solid #1e1b4b; padding-bottom: 8px; margin-bottom: 18px; font-weight: bold; font-size: 12pt; color: #1e1b4b; letter-spacing: 0.5px; }
+          .content { white-space: normal; }
+        </style>
+        </head>
+        <body>
+          ${headerTitle ? `<div class="kop">${escapeHTML(headerTitle)}</div>` : ""}
+          <div class="content">${formattedBody}</div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", wordHTML], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const cleanName = filename.replace(/[^a-zA-Z0-9_-]/g, "_") || "Dokumen_PA";
+      a.download = `${cleanName}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`File Word "${cleanName}.doc" berhasil diunduh!`);
+    }
+
+    function downloadCurrentDocWord() {
+      const title = document.getElementById("doc-title-input").value.trim() || "Dokumen_PA";
+      const header = document.getElementById("doc-header-input").value.trim();
+      const body = document.getElementById("doc-body-editor").value;
+      exportToWordFile(title, header, body);
+    }
+
+    function exportTasksToWord() {
+      const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      const lines = [
+        `DAFTAR TUGAS & INSTRUKSI PIMPINAN`,
+        `Per Tanggal: ${today}`,
+        `============================================================`,
+        ``,
+        ...state.tasks.map((t, i) => `${i + 1}. [${t.status.toUpperCase()}] ${t.title}\n   Prioritas: ${t.priority} | Tenggat: ${t.dueDate || '-'} | Sumber: ${t.source}\n   Catatan: ${t.notes || '-'}\n`)
+      ];
+      exportToWordFile(`Daftar_Tugas_Bos_${new Date().toISOString().split("T")[0]}`, "SEKRETARIAT EKSEKUTIF • TRACKER TUGAS", lines.join("\n"));
+    }
+
+    function buildEventBriefText(ev) {
+      const done = ev.checklist.filter(c => c.done).length;
+      const pct = Math.round((done / ev.checklist.length) * 100);
+      return [
+        `EXECUTIVE BRIEFING & STATUS PERSIAPAN ACARA`,
+        `============================================================`,
+        `Nama Agenda   : ${ev.title}`,
+        `Tanggal & Jam : ${ev.date} | ${ev.time}`,
+        `Lokasi / Link : ${ev.location}`,
+        `Peran Bos     : ${ev.bossRole}`,
+        `PIC Pendamping: ${ev.pic}`,
+        `Status Siap   : ${pct}% (${done} dari ${ev.checklist.length} item selesai)`,
+        ``,
+        `CHECKLIST PERSIAPAN:`,
+        ...ev.checklist.map(c => `${c.done ? "[✓]" : "[ ]"} ${c.label}`)
+      ].join("\n");
+    }
+
+    function exportEventBriefWord(id) {
+      const ev = state.events.find(x => x.id === id);
+      if (!ev) return;
+      exportToWordFile(`Brief_${ev.title}`, "EXECUTIVE BRIEFING SHEET • PERSIAPAN ACARA", buildEventBriefText(ev));
+    }
+
+    function sendEventBriefGoogleDoc(id) {
+      const ev = state.events.find(x => x.id === id);
+      if (!ev) return;
+      const text = buildEventBriefText(ev);
+      navigator.clipboard.writeText(text);
+      window.open("https://docs.new", "_blank", "noopener");
+      showToast("Brief acara disalin! Tempel (Ctrl+V) di Google Docs baru.");
+    }
+
+    // Notes
     function renderNotes() {
       const q = getQuery();
       const list = state.notes.filter(n => !q || n.title.toLowerCase().includes(q) || n.decisions.toLowerCase().includes(q) || n.actions.toLowerCase().includes(q));
@@ -1459,8 +2088,10 @@
                   <h4 style="font-size:15.5px;">${escapeHTML(n.title)}</h4>
                   <span style="font-size:12px; color:var(--text-muted);">📅 ${n.date}</span>
                 </div>
-                <div style="display:flex; gap:6px;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <button class="btn btn-outline btn-sm" onclick="copyNote('${n.id}')">📋 Salin</button>
+                  <button class="btn btn-word btn-sm" onclick="exportNoteToWord('${n.id}')">📘 Word</button>
+                  <button class="btn btn-gdoc btn-sm" onclick="sendNoteToGoogleDoc('${n.id}')">🌐 Google Docs</button>
                   <button class="btn btn-outline btn-sm" onclick="openNoteModal('${n.id}')">Edit</button>
                   <button class="btn btn-danger btn-sm" onclick="deleteItem('notes', '${n.id}')">Hapus</button>
                 </div>
@@ -1478,18 +2109,29 @@
         : `<div class="empty-state">Belum ada catatan rapat tersimpan.</div>`;
     }
 
+    function formatNoteText(n) {
+      return `NOTULENSI RAPAT: ${n.title}\nTanggal: ${n.date}\n============================================================\n\nKEPUTUSAN UTAMA:\n${n.decisions}\n\nDAFTAR ACTION ITEMS & PIC:\n${n.actions}`;
+    }
+
     function copyNote(id) {
       const n = state.notes.find(x => x.id === id);
       if (!n) return;
-      const text = `NOTULENSI: ${n.title} (${n.date})
-
-KEPUTUSAN UTAMA:
-${n.decisions}
-
-ACTION ITEMS:
-${n.actions}`;
-      navigator.clipboard.writeText(text);
+      navigator.clipboard.writeText(formatNoteText(n));
       showToast("Notulensi disalin ke clipboard!");
+    }
+
+    function exportNoteToWord(id) {
+      const n = state.notes.find(x => x.id === id);
+      if (!n) return;
+      exportToWordFile(`Notulensi_${n.title}`, "MINUTES OF MEETING • NOTULENSI RESMI", formatNoteText(n));
+    }
+
+    function sendNoteToGoogleDoc(id) {
+      const n = state.notes.find(x => x.id === id);
+      if (!n) return;
+      navigator.clipboard.writeText(formatNoteText(n));
+      window.open("https://docs.new", "_blank", "noopener");
+      showToast("Notulensi disalin! Tempel (Ctrl+V) di Google Docs baru.");
     }
 
     function renderContacts() {
@@ -1499,7 +2141,7 @@ ${n.actions}`;
         ? list.map(c => `
             <div class="item-row">
               <div class="item-main">
-                <div class="item-title">${escapeHTML(c.name)} <span class="badge badge-neutral" style="margin-left:6px;">${escapeHTML(c.role)}</span></div>
+                <div class="item-title">${escapeHTML(c.name)} <span class="badge badge-low" style="margin-left:6px;">${escapeHTML(c.role)}</span></div>
                 <div class="item-meta">
                   <span>📞 ${escapeHTML(c.phone || '-')}</span>
                   <span>📝 ${escapeHTML(c.notes || '-')}</span>
@@ -1537,8 +2179,7 @@ ${n.actions}`;
         `==================================================`,
         ``,
         `1. PEKERJAAN & INSTRUKSI SELESAI (${doneTasks.length})`,
-        doneTasks.length ? doneTasks.map(t => `- ${t.title}`).join("
-") : "- Belum ada tugas yang ditandai selesai.",
+        doneTasks.length ? doneTasks.map(t => `- ${t.title}`).join("\n") : "- Belum ada tugas yang ditandai selesai.",
         ``,
         `2. AGENDA ACARA & KESIAPAN PERSIAPAN (${state.events.length})`,
         state.events.length
@@ -1546,8 +2187,7 @@ ${n.actions}`;
               const done = e.checklist.filter(c => c.done).length;
               const pct = Math.round((done / e.checklist.length) * 100);
               return `- ${e.title} (${e.date}, ${e.time}) — Kesiapan: ${pct}% | Peran Bos: ${e.bossRole}`;
-            }).join("
-")
+            }).join("\n")
           : "- Tidak ada agenda acara terjadwal.",
         ``,
         `3. SEDANG BERJALAN & FOLLOW-UP TIM (${activeTasks.length + activeFu.length})`,
@@ -1556,18 +2196,27 @@ ${n.actions}`;
         (activeTasks.length + activeFu.length === 0) ? "- Semua pekerjaan dan follow-up tuntas." : "",
         ``,
         `4. BUTUH REVIEW / ARAHAN BOS (${needBoss.length})`,
-        needBoss.length ? needBoss.join("
-") : "- Tidak ada item yang menunggu keputusan mendesak."
+        needBoss.length ? needBoss.join("\n") : "- Tidak ada item yang menunggu keputusan mendesak."
       ];
 
-      document.getElementById("recap-text").value = lines.filter((v, i, a) => !(v === "" && a[i - 1] === "")).join("
-");
+      document.getElementById("recap-text").value = lines.filter((v, i, a) => !(v === "" && a[i - 1] === "")).join("\n");
     }
 
     function copyRecap() {
       const txt = document.getElementById("recap-text").value;
       navigator.clipboard.writeText(txt);
       showToast("Rekap mingguan berhasil disalin!");
+    }
+
+    function exportRecapToWord() {
+      const txt = document.getElementById("recap-text").value;
+      exportToWordFile(`Rekap_Mingguan_PA_${new Date().toISOString().split("T")[0]}`, "LAPORAN REKAP MINGGUAN PERSONAL ASSISTANT", txt);
+    }
+
+    function sendRecapToGoogleDoc() {
+      copyRecap();
+      window.open("https://docs.new", "_blank", "noopener");
+      showToast("Rekap disalin! Tempel (Ctrl+V) di Google Docs baru.");
     }
 
     // Delete Helper
@@ -1595,8 +2244,47 @@ ${n.actions}`;
           <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openEventModal()">📅 Persiapan Acara / Rapat</button>
           <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openFollowupModal()">🔁 Follow-Up Tim / PIC</button>
           <button class="btn btn-outline" style="padding:16px; justify-content:center;" onclick="openNoteModal()">📝 Notulensi Rapat</button>
+          <button class="btn btn-word" style="padding:14px; justify-content:center;" onclick="closeModal(); switchView('docstudio');">📘 Buat Dokumen Word</button>
+          <button class="btn btn-gdoc" style="padding:14px; justify-content:center;" onclick="closeModal(); openNewGoogleDoc();">🌐 Buat Google Doc</button>
         </div>
       `);
+    }
+
+    function openGdocLinkModal() {
+      openModal("Simpan Tautan Google Docs", `
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>Nama Dokumen Google Docs</label>
+          <input type="text" id="m-g-title" placeholder="Contoh: Rundown Acara Tahunan 2026" />
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label>URL / Link Google Docs</label>
+          <input type="url" id="m-g-url" placeholder="https://docs.google.com/document/d/..." />
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <input type="text" id="m-g-cat" value="Dokumen Kerja" />
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+          <button class="btn btn-primary" onclick="saveGdocLink()">Simpan Tautan</button>
+        </div>
+      `);
+    }
+
+    function saveGdocLink() {
+      const title = document.getElementById("m-g-title").value.trim();
+      const url = document.getElementById("m-g-url").value.trim();
+      if (!title || !url) return;
+      state.gdocLinks = state.gdocLinks || [];
+      state.gdocLinks.unshift({
+        id: "g" + Date.now(),
+        title,
+        url,
+        category: document.getElementById("m-g-cat").value.trim() || "Google Docs"
+      });
+      closeModal();
+      saveState();
+      showToast("Tautan Google Docs disimpan!");
     }
 
     function openTaskModal(id = null) {
@@ -1896,7 +2584,7 @@ ${n.actions}`;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `backup-pa-workspace-${new Date().toISOString().split("T")[0]}.json`;
+      a.download = `backup-pa-pro-${new Date().toISOString().split("T")[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("File backup JSON diunduh!");
